@@ -68,6 +68,11 @@ terraform -chdir=options/option-1-active-standby/dev plan
 
 Review `Docs/team-runbook.md` before applying infrastructure.
 
+## Validation status
+
+Terraform configuration has been formatted and validated. Deployment to a live GCP project requires project-specific credentials, variables, quotas, and an approved plan.
+
+
 ## Quality checks
 
 Every pull request runs Terraform formatting and validation through GitHub Actions. The workflow validates all standalone examples and every Dev/Prod architecture root without accessing a real GCP project or applying resources.
