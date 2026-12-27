@@ -1,0 +1,9 @@
+project_id = "REPLACE_WITH_PROD_PROJECT_ID"
+subnetwork = "example-app-active-active-prod-subnet"
+ssl_certificate = "REPLACE_WITH_SSL_CERTIFICATE_SELF_LINK"
+subnets = {
+  example-app-active-active-prod-subnet = {
+    region = "europe-west3"
+    ip_cidr_range = "10.60.0.0/24"
+  }
+}

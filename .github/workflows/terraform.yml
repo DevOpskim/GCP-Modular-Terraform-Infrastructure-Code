@@ -1,0 +1,50 @@
+name: Terraform
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  format:
+    name: Terraform format
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.3
+      - name: Check formatting
+        run: terraform fmt -recursive -check
+
+  validate:
+    name: Terraform validate
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        directory:
+          - examples/vm
+          - examples/network
+          - examples/gke
+          - options/option-1-active-standby/dev
+          - options/option-1-active-standby/prod
+          - options/option-2-active-active/dev
+          - options/option-2-active-active/prod
+          - options/option-3-gke/dev
+          - options/option-3-gke/prod
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.17.3
+      - name: Initialize without backend
+        working-directory: ${{ matrix.directory }}
+        run: terraform init -backend=false
+      - name: Validate
+        working-directory: ${{ matrix.directory }}
+        run: terraform validate

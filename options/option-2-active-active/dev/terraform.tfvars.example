@@ -1,0 +1,8 @@
+project_id = "REPLACE_WITH_DEV_PROJECT_ID"
+subnetwork = "example-app-active-active-dev-subnet"
+subnets = {
+  example-app-active-active-dev-subnet = {
+    region = "europe-west3"
+    ip_cidr_range = "10.50.0.0/24"
+  }
+}

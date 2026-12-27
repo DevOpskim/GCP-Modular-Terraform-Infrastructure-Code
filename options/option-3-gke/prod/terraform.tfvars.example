@@ -1,0 +1,8 @@
+project_id = "REPLACE_WITH_PROD_PROJECT_ID"
+subnetwork = "example-app-gke-prod-subnet"
+subnets = {
+  example-app-gke-prod-subnet = {
+    region = "europe-west3"
+    ip_cidr_range = "10.80.0.0/24"
+  }
+}
